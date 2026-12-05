@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span data-config="city">Lagos</span> fragrance shop</p>
+          <h1>Perfume you can trust, from suppliers we can name.</h1>
+          <p class="hero-lead">Eau de parfum, eau de toilette, oils, attars, sample sets and gift sets, each one carefully sourced. Every product is registered with NAFDAC, and we tell you where it came from.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/shop/">Browse the range</a>
+            <a class="btn btn-secondary" href="#promise">How we source</a>
+          </div>
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>NAFDAC-registered products, checked before we list them</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>
+              <span>Named suppliers, with invoices kept on file</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+              <span data-config="announcement">Same-day delivery in selected Lagos zones</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img src="{% static 'assets/hero.jpg' %}" width="1024" height="1536" alt="Three unbranded glass perfume bottles with gold caps on a stone slab, beside a dish of dried orange peel" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- How ordering works -->
+    <section class="steps" aria-label="How ordering works">
+      <div class="container steps-grid">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h2>Create your account</h2>
+            <p>Sign up with your email. It keeps your cart and your orders in one place, on any device.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h2>Add to your cart</h2>
+            <p>Browse the range, read the notes and add what you like. Your cart is saved to your account.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h2>Place your order</h2>
+            <p>Choose your delivery zone and pay on delivery, by bank transfer or with OPay. We confirm before it goes out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by category -->
+    <section class="section categories" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The shop</p>
+          <h2 class="section-title">Shop by category</h2>
+          <p class="section-sub">Every scent we stock is in the shop, with its sizes and prices. Filter by brand, price and what is in stock.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-tile" href="/shop/?type=edp">
+            <img src="{% static 'assets/cat-edp.jpg' %}" alt="" width="600" height="600" loading="lazy">
+            <span class="category-name">Eau de parfum</span>
+            <span class="category-count" data-count-for="edp" data-count-label="perfumes"></span>
+          </a>
+          <a class="category-tile" href="/shop/?type=edt">
+            <img src="{% static 'assets/cat-edt.jpg' %}" alt="" width="600" height="600" loading="lazy">
+            <span class="category-name">Eau de toilette</span>
+            <span class="category-count" data-count-for="edt" data-count-label="perfumes"></span>
+          </a>
+          <a class="category-tile" href="/shop/?type=oil">
+            <img src="{% static 'assets/cat-oil.jpg' %}" alt="" width="600" height="600" loading="lazy">
+            <span class="category-name">Oils and attars</span>
+            <span class="category-count" data-count-for="oil" data-count-label="perfumes"></span>
+          </a>
+          <a class="category-tile" href="/shop/?type=set">
+            <img src="{% static 'assets/cat-set.jpg' %}" alt="" width="600" height="600" loading="lazy">
+            <span class="category-name">Sample sets</span>
+            <span class="category-count" data-count-for="set" data-count-label="perfumes"></span>
+          </a>
+          <a class="category-tile" href="/shop/?type=gift">
+            <img src="{% static 'assets/cat-gift.jpg' %}" alt="" width="600" height="600" loading="lazy">
+            <span class="category-name">Gift sets</span>
+            <span class="category-count" data-count-for="gift" data-count-label="perfumes"></span>
+          </a>
+        </div>
+        <p class="section-more"><a class="btn btn-primary" href="/shop/">See all perfumes</a></p>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="section brands" id="brands">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Brand directory</p>
+          <h2 class="section-title">Where to buy perfume safely in Nigeria</h2>
+          <p class="section-sub">We only stock what we can trace. For everything else, we point you to the seller the brand itself names, and we tell you which kind of seller it is.</p>
+        </div>
+
+        <div class="legend" aria-label="What the labels mean">
+          <div class="legend-item">
+            <span class="label label-stock">In stock: ships from us</span>
+            <h3>We bought it</h3>
+            <p>From the brand or its authorized distributor, with an invoice on file.</p>
+          </div>
+          <div class="legend-item">
+            <span class="label label-retailer">Official retailer in Nigeria</span>
+            <h3>A shop the brand names</h3>
+            <p>Used only after checking the brand's own store locator.</p>
+          </div>
+          <div class="legend-item">
+            <span class="label label-brand">Official brand store</span>
+            <h3>The brand's own site</h3>
+            <p>We check whether it ships to Nigeria and say so.</p>
+          </div>
+          <div class="legend-item">
+            <span class="label label-request">Request this brand</span>
+            <h3>No reliable source yet</h3>
+            <p>Tell us what you want. Requests guide what we stock next.</p>
+          </div>
+        </div>
+
+        <div class="brand-grid" id="brandGrid"></div>
+
+        <div class="request-box">
+          <div>
+            <h3>Looking for a brand we do not carry?</h3>
+            <p>Send us the name. If enough people ask, we will try to source it from an authorized seller.</p>
+          </div>
+          <form id="requestForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="reqBrand">Brand name</label>
+                <input type="text" id="reqBrand" name="brand" required aria-describedby="reqBrandError">
+                <span class="field-error" id="reqBrandError"></span>
+              </div>
+              <div class="field">
+                <label for="reqContact">Your phone or email</label>
+                <input type="text" id="reqContact" name="contact" required aria-describedby="reqContactError">
+                <span class="field-error" id="reqContactError"></span>
+              </div>
+              <div class="field">
+                <label for="reqNote">Note (optional)</label>
+                <input type="text" id="reqNote" name="note" placeholder="Which scent?">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit" style="margin-top:8px">Write the request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Guides</p>
+          <h2 class="section-title">Plain answers before you buy</h2>
+          <p class="section-sub">Short reads on what the words on the box mean, how to check a product, and how to make a scent last.</p>
+        </div>
+        <div class="guides-grid" id="guidesGrid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2 class="section-title">A small shop built on one question: where did this come from?</h2>
+          <p class="section-sub"><span data-config="name">Scentfolio</span> is an independent fragrance shop in <span data-config="city">Lagos</span>. We sell eau de parfum, eau de toilette, oils, attars, sample sets and gift sets, and we only sell what we can trace to a supplier we can name.</p>
+          <p class="about-text">Perfume is easy to fake and hard to judge through a screen. Most shoppers have a story about a bottle that smelled wrong, or a seller who disappeared. We built the shop we wished existed: clear sourcing, registered products, and a person who answers when you message.</p>
+          <ul class="about-facts">
+            <li><strong>Independent</strong><span>We are not owned by any brand we stock.</span></li>
+            <li><strong>Chosen, not piled up</strong><span>We add a product only when we can stand behind its source.</span></li>
+            <li><strong>Based in Lagos</strong><span>Same-day riders in selected zones, couriers nationwide.</span></li>
+          </ul>
+        </div>
+        <div class="record-card" aria-label="The record kept for each product">
+          <h3>What we keep on file for every product</h3>
+          <dl class="record">
+            <div><dt>Product</dt><dd>Salt &amp; Neroli, 50 ml</dd></div>
+            <div><dt>Supplier</dt><dd>Lagoon Atelier (the brand)</dd></div>
+            <div><dt>Invoice</dt><dd>LA-2026-014</dd></div>
+            <div><dt>Batch</dt><dd>26A07</dd></div>
+            <div><dt>NAFDAC number</dt><dd>Checked before listing</dd></div>
+            <div><dt>Stock</dt><dd>6 units</dd></div>
+          </dl>
+          <p class="record-note">If we cannot fill this in, we do not list the product.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promise -->
+    <section class="section promise" id="promise">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our promise</p>
+          <h2 class="section-title">Three things we will not compromise on</h2>
+          <p class="section-sub">Perfume is easy to fake and hard to judge through a screen. These rules are how we earn the sale.</p>
+        </div>
+        <div class="promise-grid">
+          <div class="promise-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>Registered products</h3>
+            <p>Every product we stock has a NAFDAC registration number, which we check before listing it. The number is shown on the product page.</p>
+          </div>
+          <div class="promise-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>
+            <h3>Suppliers we can name</h3>
+            <p>We buy from the brand or its authorized distributor, keep the invoice and record the batch. We do not buy from open markets.</p>
+          </div>
+          <div class="promise-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            <h3>Returns in plain words</h3>
+            <p>Damaged, leaking, expired or not as described: we replace it or refund you. A scent you simply dislike is not a defect.</p>
+          </div>
+        </div>
+        <p class="promise-note">We are an independent retailer. We are not affiliated with the brands we stock, and brand names belong to their owners.</p>
+      </div>
+    </section>
+
+    <!-- For brands -->
+    <section class="section" id="partners">
+      <div class="container partners-grid">
+        <div>
+          <p class="eyebrow">For brands</p>
+          <h2 class="section-title">Stock your fragrance in Nigeria</h2>
+          <p class="section-sub">We are a small fragrance shop in <span data-config="city">Lagos</span> with a clear sourcing standard. If you make an independent or niche fragrance that is not yet in Nigeria, we would like to hear from you.</p>
+          <ul class="partners-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              <span>We buy from you or your authorized distributor, with invoices.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              <span>We can handle NAFDAC product registration for the Nigerian market.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              <span>We sell in naira and deliver in Lagos, with same-day riders.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              <span>We tell you plainly what sells and what does not.</span>
+            </li>
+          </ul>
+          <button class="btn btn-primary" type="button" id="partnerBtn">Start a conversation</button>
+        </div>
+        <div class="partners-card">
+          <h3>What we need from you</h3>
+          <p>Your wholesale terms, a product list with prices, and the documents needed to register the products in Nigeria. We will tell you honestly if the numbers do not work.</p>
+          <p style="margin-bottom:0"><strong>Where we are now:</strong> a new shop with a small range. We would rather start with two or three of your scents than promise a big launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2 class="section-title">Before you order</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need an account?</summary>
+            <p>Yes. An account keeps your cart and your order history, so you can pick up where you left off on any device. It takes a minute to create.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I pay?</summary>
+            <p>Pay on delivery in Lagos, by bank transfer or with OPay. No card is needed on this site. For a transfer we show you the account to pay, and you fill in your bank details so we can match your payment. We confirm the order with you before it goes out.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I check my order?</summary>
+            <p>Open your account to see each order and its status. We also call or message you when it is on the way.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you deliver the same day in Lagos?</summary>
+            <p>Yes, in selected zones, for orders confirmed before noon. Outside those zones, delivery is the next working day. Other cities take 2 to 5 working days by courier.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are your products registered with NAFDAC?</summary>
+            <p>Every product we stock must have a NAFDAC registration number, which we check before listing it.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you sell designer brands?</summary>
+            <p>No. We do not stock major designer brands. We point you to the brand's official retailer in Nigeria, and we label each listing so you know who is selling.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if the perfume does not suit me?</summary>
+            <p>A scent you dislike is not a defect. If a product is damaged, leaking, expired or not as described, we replace it or refund you. Start with a sample set if you are unsure.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I know a perfume is original?</summary>
+            <p>We buy from the brand or its authorized distributor, keep the invoice and show the NAFDAC number. We do not buy from open markets or sell testers.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+{% endblock %}

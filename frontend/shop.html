@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Shop all perfumes | Zhaevora{% endblock %}
+{% block description %}Browse every perfume in the Zhaevora range: eau de parfum, eau de toilette, oils, attars, sample sets and gift sets. Filter by brand and price, and add to your cart.{% endblock %}
+{% block page %}shop{% endblock %}
+{% block nav %}
+        <a href="/shop/" aria-current="page">Shop</a>
+        <a href="/#brands">Brands</a>
+        <a href="/#guides">Guides</a>
+        <a href="/#about">About</a>
+        <a href="/#promise">Our promise</a>
+        <a href="/#partners">For brands</a>
+{% endblock %}
+{% block header_cta %}{% endblock %}
+{% block content %}
+    <!-- Shop: every perfume, with filters -->
+    <section class="section shop" id="shop">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Shop</span>
+        </nav>
+
+        <div class="section-head shop-head">
+          <h1 class="section-title">All perfumes</h1>
+          <p class="section-sub">Choose a category, a brand or a price. Add what you like to your cart, then pay on delivery, by bank transfer or with OPay.</p>
+        </div>
+
+        <div class="shop-layout">
+          <aside class="shop-filters" id="shopFilters" aria-label="Filters">
+            <div class="filter-head">
+              <h2>Filters</h2>
+              <button class="link-btn" type="button" data-clear-filters>Clear all</button>
+            </div>
+
+            <div class="filter-group">
+              <h3>Category</h3>
+              <ul class="filter-list" id="categoryPills">
+                <li><button class="filter-link" type="button" data-category="all" aria-pressed="true"><span>All perfumes</span><span class="filter-count" data-count-for="all"></span></button></li>
+                <li><button class="filter-link" type="button" data-category="edp" aria-pressed="false"><span>Eau de parfum</span><span class="filter-count" data-count-for="edp"></span></button></li>
+                <li><button class="filter-link" type="button" data-category="edt" aria-pressed="false"><span>Eau de toilette</span><span class="filter-count" data-count-for="edt"></span></button></li>
+                <li><button class="filter-link" type="button" data-category="oil" aria-pressed="false"><span>Oils and attars</span><span class="filter-count" data-count-for="oil"></span></button></li>
+                <li><button class="filter-link" type="button" data-category="set" aria-pressed="false"><span>Sample sets</span><span class="filter-count" data-count-for="set"></span></button></li>
+                <li><button class="filter-link" type="button" data-category="gift" aria-pressed="false"><span>Gift sets</span><span class="filter-count" data-count-for="gift"></span></button></li>
+              </ul>
+            </div>
+
+            <div class="filter-group">
+              <h3>Brand</h3>
+              <ul class="filter-list" id="brandFilters">
+                <li><span class="filter-note">Loading brands…</span></li>
+              </ul>
+            </div>
+
+            <div class="filter-group">
+              <h3>Price (₦)</h3>
+              <div class="price-range">
+                <label class="sr-only" for="minPrice">Lowest price in naira</label>
+                <input type="number" id="minPrice" inputmode="numeric" min="0" step="500" placeholder="Min">
+                <span aria-hidden="true">to</span>
+                <label class="sr-only" for="maxPrice">Highest price in naira</label>
+                <input type="number" id="maxPrice" inputmode="numeric" min="0" step="500" placeholder="Max">
+              </div>
+              <div class="price-presets" role="group" aria-label="Price ranges">
+                <button type="button" data-price="0-19999" aria-pressed="false">Under ₦20,000</button>
+                <button type="button" data-price="20000-35000" aria-pressed="false">₦20,000 to ₦35,000</button>
+                <button type="button" data-price="35000-50000" aria-pressed="false">₦35,000 to ₦50,000</button>
+                <button type="button" data-price="50001-0" aria-pressed="false">Above ₦50,000</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Availability</h3>
+              <label class="check"><input type="checkbox" id="inStockOnly"><span>In stock only</span></label>
+            </div>
+          </aside>
+
+          <div class="shop-main">
+            <div class="shop-toolbar">
+              <div class="search">
+                <label class="sr-only" for="searchInput">Search perfumes</label>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input type="search" id="searchInput" placeholder="Search by name, brand or note" autocomplete="off">
+              </div>
+              <div class="sort">
+                <label class="sr-only" for="sortSelect">Sort by</label>
+                <select id="sortSelect">
+                  <option value="featured">Featured</option>
+                  <option value="price_asc">Price: low to high</option>
+                  <option value="price_desc">Price: high to low</option>
+                  <option value="name">Name: A to Z</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary btn-sm filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="shopFilters">Filters</button>
+            </div>
+
+            <div class="shop-status">
+              <p class="shop-count" id="shopCount" aria-live="polite">Loading products…</p>
+              <button class="link-btn" type="button" id="clearFilters" hidden>Clear filters</button>
+            </div>
+
+            <div class="grid shop-grid" id="shopGrid"></div>
+
+            <div class="empty" id="shopEmpty" hidden>
+              <h3>Nothing matches those filters</h3>
+              <p>Try a different word, or clear the filters to see the full range.</p>
+              <button class="btn btn-secondary" type="button" data-clear-filters>Clear filters</button>
+            </div>
+
+            <div class="shop-more">
+              <button class="btn btn-secondary" type="button" id="loadMore" hidden>Show more perfumes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

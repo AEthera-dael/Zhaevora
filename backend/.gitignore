@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local database and uploaded files (recreate with: migrate, then seed_demo)
+db.sqlite3
+media/
+
+# Collected static files (recreate with: collectstatic)
+staticfiles/
+
+# Local secrets
+.env

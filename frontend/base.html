@@ -1,0 +1,491 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Zhaevora: perfume, sourced properly | Lagos{% endblock %}</title>
+  <meta name="description" content="{% block description %}A small, carefully sourced range of eau de parfum, oils and attars in Lagos. Every product is registered with NAFDAC, and we tell you where it came from.{% endblock %}">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23f4e8d3' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ asset_urls.styles }}">
+</head>
+<body data-page="{% block page %}landing{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="/" data-config="name">Zhaevora</a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        {% block nav %}
+        <a href="/shop/">Shop</a>
+        <a href="#brands">Brands</a>
+        <a href="#guides">Guides</a>
+        <a href="#about">About</a>
+        <a href="#promise">Our promise</a>
+        <a href="#partners">For brands</a>
+        {% endblock %}
+      </nav>
+
+      <div class="header-actions">
+        <button class="account-btn" type="button" id="accountBtn" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span id="accountLabel">Sign in</span>
+        </button>
+        <button class="icon-btn" type="button" id="bagBtn" aria-label="Open cart" aria-haspopup="dialog" aria-controls="bagDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="bag-count" id="bagCount" hidden>0</span>
+        </button>
+        {% block header_cta %}<a class="btn btn-primary btn-sm header-cta" href="/shop/">Browse perfumes</a>{% endblock %}
+        <button class="icon-btn menu-toggle" type="button" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    {% block header_extra %}{% endblock %}
+  </header>
+
+  <noscript>
+    <p class="noscript">This shop needs JavaScript to show products and place an order. Please turn it on, or contact us directly.</p>
+  </noscript>
+
+  <main id="main">
+{% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand" data-config="name">Zhaevora</p>
+          <p data-config="tagline">Perfume, sourced properly.</p>
+          <p style="margin-top:14px" id="footerContact"></p>
+        </div>
+        <div>
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="/shop/">All perfumes</a></li>
+            <li><a href="/shop/?type=edp">Eau de parfum</a></li>
+            <li><a href="/shop/?type=edt">Eau de toilette</a></li>
+            <li><a href="/shop/?type=oil">Oils and attars</a></li>
+            <li><a href="/shop/?type=set">Sample sets</a></li>
+            <li><a href="/shop/?type=gift">Gift sets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><button class="footer-link" type="button" data-account>Your account</button></li>
+            <li><a href="/#about">About us</a></li>
+            <li><a href="/#promise">Our promise</a></li>
+            <li><a href="/#guides">Guides</a></li>
+            <li><a href="/#partners">For brands</a></li>
+            <li><a href="/#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Policies</h3>
+          <ul>
+            <li><button class="footer-link" type="button" data-policy="returns">Returns and refunds</button></li>
+            <li><button class="footer-link" type="button" data-policy="privacy">Privacy</button></li>
+            <li><button class="footer-link" type="button" data-policy="terms">Terms of sale</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <span data-config="name">Zhaevora</span>. Independent retailer. Brand names belong to their owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product dialog -->
+  <div class="overlay" id="productModal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="pm-grid">
+        <div class="pm-media">
+          <img id="pmImage" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1024" height="1024">
+        </div>
+        <div class="pm-body">
+          <p class="eyebrow" id="pmBrand"></p>
+          <h2 class="dialog-title" id="pmTitle"></h2>
+          <p class="pm-meta" id="pmMeta"></p>
+          <p class="pm-price" id="pmPrice"></p>
+          <p id="pmSummary"></p>
+          <dl class="pm-notes">
+            <dt>Top</dt><dd id="pmTop"></dd>
+            <dt>Heart</dt><dd id="pmHeart"></dd>
+            <dt>Base</dt><dd id="pmBase"></dd>
+          </dl>
+          <div class="pm-box">
+            <h3>Where it comes from</h3>
+            <span class="label label-stock" id="pmLabel"></span>
+            <p id="pmSupplier"></p>
+            <p>NAFDAC registration number: <span id="pmNafdac"></span></p>
+          </div>
+          <p class="pm-delivery" id="pmDelivery"></p>
+          <div class="pm-actions">
+            <button class="btn btn-primary" type="button" id="pmAdd">Add to cart</button>
+            <button class="btn btn-secondary" type="button" id="pmAsk">Ask a question</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="overlay overlay-drawer" id="bagDrawer" hidden>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+      <div class="drawer-head">
+        <h2 id="bagTitle">Your cart</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="bagBody"></div>
+      <div class="drawer-foot" id="bagFoot"></div>
+    </div>
+  </div>
+
+  <!-- Sign in / create account -->
+  <div class="overlay" id="authModal" hidden>
+    <div class="dialog dialog-sm" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-pad">
+        <h2 class="dialog-title" id="authTitle">Welcome</h2>
+        <p class="dialog-sub" id="authHint">Sign in or create an account to save your cart and place an order.</p>
+
+        <div class="switch" role="group" aria-label="Sign in or create an account">
+          <button class="switch-btn" type="button" id="showLogin" aria-pressed="true">Sign in</button>
+          <button class="switch-btn" type="button" id="showRegister" aria-pressed="false">Create account</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required aria-describedby="loginEmailError">
+            <span class="field-error" id="loginEmailError"></span>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required aria-describedby="loginPasswordError">
+            <span class="field-error" id="loginPasswordError"></span>
+          </div>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+
+        <form id="registerForm" novalidate hidden>
+          <div class="field">
+            <label for="regName">Full name</label>
+            <input id="regName" name="name" type="text" autocomplete="name" required aria-describedby="regNameError">
+            <span class="field-error" id="regNameError"></span>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" name="email" type="email" autocomplete="email" required aria-describedby="regEmailError">
+            <span class="field-error" id="regEmailError"></span>
+          </div>
+          <div class="field">
+            <label for="regPhone">Phone number</label>
+            <input id="regPhone" name="phone" type="tel" autocomplete="tel" aria-describedby="regPhoneError">
+            <span class="field-error" id="regPhoneError"></span>
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" required aria-describedby="regPasswordHelp regPasswordError">
+            <span class="field-hint" id="regPasswordHelp">At least 8 characters, and not a common word.</span>
+            <span class="field-error" id="regPasswordError"></span>
+          </div>
+          <p class="form-error" id="registerError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account -->
+  <div class="overlay" id="accountModal" hidden>
+    <div class="dialog dialog-md" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-pad">
+        <div class="profile-head">
+          <span class="avatar" id="accountAvatar" aria-hidden="true">S</span>
+          <div>
+            <p class="eyebrow">Your account</p>
+            <h2 class="dialog-title" id="accountTitle">Hello</h2>
+            <p class="dialog-sub" id="accountDetails"></p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Your account">
+          <button class="tab" type="button" role="tab" data-tab="orders" aria-selected="true">Orders</button>
+          <button class="tab" type="button" role="tab" data-tab="details" aria-selected="false">Details</button>
+          <button class="tab" type="button" role="tab" data-tab="addresses" aria-selected="false">Addresses</button>
+          <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Password</button>
+        </div>
+
+        <!-- Orders -->
+        <section class="tab-panel" data-panel="orders" role="tabpanel">
+          <div class="orders" id="ordersList"></div>
+        </section>
+
+        <!-- Details -->
+        <section class="tab-panel" data-panel="details" role="tabpanel" hidden>
+          <form id="detailsForm" novalidate>
+            <div class="field">
+              <label for="profileName">Full name</label>
+              <input id="profileName" type="text" autocomplete="name" aria-describedby="profileNameError">
+              <span class="field-error" id="profileNameError"></span>
+            </div>
+            <div class="field">
+              <label for="profileEmail">Email</label>
+              <input id="profileEmail" type="email" readonly aria-describedby="profileEmailHint">
+              <span class="field-hint" id="profileEmailHint">You sign in with this address. Message us if you need it changed.</span>
+            </div>
+            <p class="form-error" id="detailsError" role="alert"></p>
+            <div>
+              <button class="btn btn-primary" type="submit">Save details</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Saved addresses -->
+        <section class="tab-panel" data-panel="addresses" role="tabpanel" hidden>
+          <div class="saved-list" id="addressList"></div>
+          <button class="btn btn-secondary" type="button" id="addAddressBtn">Add an address</button>
+          <form id="addressForm" class="saved-form" novalidate hidden>
+            <h3 class="sub-title" id="addressFormTitle">New address</h3>
+            <input type="hidden" id="addressId" value="">
+            <div class="field">
+              <label for="addressLabel">Label</label>
+              <select id="addressLabel" aria-describedby="addressLabelError">
+                <option value="Home">Home</option>
+                <option value="Office">Office</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field-error" id="addressLabelError"></span>
+            </div>
+            <div class="form-row two">
+              <div class="field">
+                <label for="addressName">Who receives the order</label>
+                <input id="addressName" type="text" autocomplete="name" aria-describedby="addressNameError">
+                <span class="field-error" id="addressNameError"></span>
+              </div>
+              <div class="field">
+                <label for="addressPhone">Phone number</label>
+                <input id="addressPhone" type="tel" autocomplete="tel" aria-describedby="addressPhoneError">
+                <span class="field-error" id="addressPhoneError"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="addressStreet">Street address</label>
+              <input id="addressStreet" type="text" autocomplete="street-address" aria-describedby="addressStreetError">
+              <span class="field-error" id="addressStreetError"></span>
+            </div>
+            <div class="field">
+              <label for="addressZone">Delivery zone</label>
+              <select id="addressZone" aria-describedby="addressZoneError"></select>
+              <span class="field-error" id="addressZoneError"></span>
+            </div>
+            <div class="field">
+              <label for="addressNote">Landmark or note (optional)</label>
+              <input id="addressNote" type="text">
+            </div>
+            <label class="check" id="addressDefaultRow"><input type="checkbox" id="addressDefault"> <span>Use this address at checkout</span></label>
+            <p class="form-error" id="addressError" role="alert"></p>
+            <div class="dialog-actions">
+              <button class="btn btn-primary" type="submit">Save address</button>
+              <button class="btn btn-secondary" type="button" id="cancelAddressBtn">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Password -->
+        <section class="tab-panel" data-panel="security" role="tabpanel" hidden>
+          <form id="passwordForm" novalidate>
+            <div class="field">
+              <label for="currentPassword">Current password</label>
+              <input id="currentPassword" type="password" autocomplete="current-password" aria-describedby="currentPasswordError">
+              <span class="field-error" id="currentPasswordError"></span>
+            </div>
+            <div class="field">
+              <label for="newPassword">New password</label>
+              <input id="newPassword" type="password" autocomplete="new-password" aria-describedby="newPasswordHelp newPasswordError">
+              <span class="field-hint" id="newPasswordHelp">At least 8 characters, and not a common word.</span>
+              <span class="field-error" id="newPasswordError"></span>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Repeat the new password</label>
+              <input id="confirmPassword" type="password" autocomplete="new-password" aria-describedby="confirmPasswordError">
+              <span class="field-error" id="confirmPasswordError"></span>
+            </div>
+            <p class="form-error" id="passwordError" role="alert"></p>
+            <div>
+              <button class="btn btn-primary" type="submit">Change password</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="dialog-actions">
+          <button class="btn btn-secondary" type="button" id="signOutBtn">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div class="overlay" id="checkoutModal" hidden>
+    <div class="dialog dialog-md" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-pad">
+        <p class="eyebrow">Checkout</p>
+        <h2 class="dialog-title" id="checkoutTitle">Delivery details</h2>
+        <form id="checkoutForm" novalidate>
+          <div class="field" id="coSavedRow" hidden>
+            <label for="coSaved">Deliver to</label>
+            <select id="coSaved"></select>
+            <span class="field-hint">Choose a saved address, or "New address" to type a different one.</span>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label for="coName">Your name</label>
+              <input id="coName" name="name" type="text" autocomplete="name" required aria-describedby="coNameError">
+              <span class="field-error" id="coNameError"></span>
+            </div>
+            <div class="field">
+              <label for="coPhone">Phone number</label>
+              <input id="coPhone" name="phone" type="tel" autocomplete="tel" required aria-describedby="coPhoneError">
+              <span class="field-error" id="coPhoneError"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="coAddress">Delivery address</label>
+            <input id="coAddress" name="address" type="text" autocomplete="street-address" required aria-describedby="coAddressError">
+            <span class="field-error" id="coAddressError"></span>
+          </div>
+          <div class="field">
+            <label for="coNote">Landmark or note (optional)</label>
+            <input id="coNote" name="note" type="text">
+          </div>
+          <div class="field">
+            <label for="coZone">Delivery zone</label>
+            <select id="coZone" name="zone" aria-describedby="coZoneHint coZoneError"></select>
+            <span class="field-hint" id="coZoneHint"></span>
+            <span class="field-error" id="coZoneError"></span>
+          </div>
+          <fieldset class="choice">
+            <legend>Payment</legend>
+            <label class="radio"><input type="radio" name="payment" value="pay_on_delivery" checked> <span>Pay on delivery</span></label>
+            <label class="radio"><input type="radio" name="payment" value="bank_transfer"> <span>Bank transfer</span></label>
+            <label class="radio"><input type="radio" name="payment" value="opay"> <span>OPay transfer</span></label>
+            <p class="field-hint">No card is needed on this site. We confirm the order with you before delivery.</p>
+          </fieldset>
+
+          <!-- Shown only for bank transfer and OPay. app.js fills in the account and the steps. -->
+          <div class="transfer" id="transferPanel" hidden>
+            <h3 class="sub-title" id="transferTitle">Pay by transfer</h3>
+            <p class="transfer-note" id="transferExampleNote" hidden>These are example account details. The shop owner must put the real ones in <code>store/payments.py</code> before taking orders.</p>
+            <p class="transfer-amount">Amount to transfer: <strong id="transferAmount"></strong></p>
+            <dl class="record" id="transferAccount"></dl>
+            <ol class="transfer-steps" id="transferSteps"></ol>
+
+            <h3 class="sub-title">Your bank details</h3>
+            <p class="field-hint">Fill these in after you have made the transfer, so we can match your payment.</p>
+            <div class="field">
+              <label for="senderBank">Bank or wallet you paid from</label>
+              <input id="senderBank" name="senderBank" type="text" autocomplete="off" aria-describedby="senderBankError">
+              <span class="field-error" id="senderBankError"></span>
+            </div>
+            <div class="field">
+              <label for="senderName">Account name you paid from</label>
+              <input id="senderName" name="senderName" type="text" autocomplete="off" aria-describedby="senderNameError">
+              <span class="field-error" id="senderNameError"></span>
+            </div>
+            <div class="field">
+              <label for="senderAccount">Account number you paid from</label>
+              <input id="senderAccount" name="senderAccount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="senderAccountError">
+              <span class="field-error" id="senderAccountError"></span>
+            </div>
+            <div class="field">
+              <label for="transferReference">Transaction reference (optional)</label>
+              <input id="transferReference" name="transferReference" type="text" autocomplete="off">
+              <span class="field-hint">The reference or session ID your bank showed after the transfer.</span>
+            </div>
+          </div>
+          <div class="summary" id="checkoutSummary"></div>
+          <p class="form-error" id="checkoutError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="placeOrderBtn">Place order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order details -->
+  <div class="overlay" id="orderModal" hidden>
+    <div class="dialog dialog-md" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-pad">
+        <p class="eyebrow" id="orderTag">Order</p>
+        <h2 class="dialog-title" id="orderTitle"></h2>
+        <div id="orderBody"></div>
+        <div class="dialog-actions">
+          <a class="btn btn-primary" id="orderWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+          <button class="btn btn-secondary" type="button" data-close>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reader: guides and policies -->
+  <div class="overlay" id="readerModal" hidden>
+    <div class="dialog dialog-md" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-pad">
+        <p class="eyebrow" id="readerTag"></p>
+        <h2 class="dialog-title" id="readerTitle"></h2>
+        <p class="dialog-note" id="readerNote" hidden></p>
+        <div class="dialog-body" id="readerBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message composer -->
+  <div class="overlay" id="composerModal" hidden>
+    <div class="dialog dialog-sm" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+      <button class="icon-btn dialog-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="dialog-pad">
+        <h2 class="dialog-title" id="composerTitle">Your message</h2>
+        <div class="field">
+          <label class="sr-only" for="composerText">Message</label>
+          <textarea id="composerText" spellcheck="false"></textarea>
+        </div>
+        <div class="dialog-actions">
+          <a class="btn btn-primary" id="composerWhatsApp" href="#" target="_blank" rel="noopener noreferrer">Open in WhatsApp</a>
+          <button class="btn btn-secondary" type="button" id="composerCopy">Copy message</button>
+        </div>
+        <p class="dialog-hint" id="composerHint"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ asset_urls.content }}"></script>
+  <script src="{{ asset_urls.app }}"></script>
+</body>
+</html>
